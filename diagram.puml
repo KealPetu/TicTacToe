@@ -1,0 +1,30 @@
+@startuml TicTacToeOOPDiagram
+class Game {
+    - board: Board
+    - currentPlayer: Player
+    + checkWin(): boolean
+}
+
+class Board {
+    - cells[3][3]: Cell
+}
+
+class Cell {
+    - cellValue: CellValue
+}
+
+enum CellValue {
+    IS_X
+    IS_O
+}
+
+enum Player {
+    PLAYER1
+    PLAYER2
+}
+
+Board "n" -> "1" Cell
+Cell "1" --> "1" CellValue
+Game "1" --> "1" Board
+Game "2" --> "1" Player
+@enduml
